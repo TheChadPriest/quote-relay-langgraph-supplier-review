@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Quote Relay · Supplier quote review</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="/" aria-label="Quote Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Quote Relay</a>
+      <a href="/docs" class="api-link">API reference <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow"><span></span> Procurement workspace</p>
+      <h1>Supplier quote review</h1>
+      <p>Compare quotes against budget and lead time. Follow every agent decision and see how the workflow handles a supplier data outage.</p>
+    </section>
+    <div class="layout">
+      <aside class="panel settings">
+        <h2>Configure run</h2>
+        <form id="run-form">
+          <label for="dataset">Purchase data</label>
+          <select id="dataset">
+            <option value="sample">Sample · Recycled mailers</option>
+            <option value="custom">Custom purchase JSON</option>
+          </select>
+          <div id="sample-summary" class="spec" aria-label="Sample purchase requirements"></div>
+          <div id="json-field" hidden>
+            <label for="purchase">Purchase JSON</label>
+            <textarea id="purchase" spellcheck="false" rows="12" aria-describedby="json-help"></textarea>
+            <small id="json-help">Replace the sample fields. Submit quotes in one currency.</small>
+          </div>
+          <label for="scenario">Scenario</label>
+          <select id="scenario" aria-describedby="scenario-help">
+            <option value="fallback">Recover from backup</option>
+            <option value="normal">Clean run</option>
+            <option value="retry">Recover on retry</option>
+            <option value="blocked">Escalate missing evidence</option>
+          </select>
+          <small id="scenario-help"></small>
+          <label for="mode">Agent mode</label>
+          <select id="mode" aria-describedby="mode-help">
+            <option value="offline">Offline · deterministic</option>
+            <option value="llm" disabled>OpenAI · structured output</option>
+          </select>
+          <small id="mode-help">Runs locally with sample data. No API key needed.</small>
+          <button id="run" class="primary" type="submit" disabled>Run workflow <span aria-hidden="true">→</span></button>
+          <button id="download" class="secondary" type="button" hidden>Download audit JSON ↓</button>
+          <p id="error" class="error" role="alert" hidden></p>
+        </form>
+      </aside>
+      <div class="maincol">
+        <section class="panel workflow" aria-labelledby="workflow-title">
+          <div class="section-head">
+            <div><h2 id="workflow-title">Agent workflow</h2><p>Two analysts run in parallel. The reviewer waits for both.</p></div>
+            <span class="tag" id="run-status" role="status">Ready</span>
+          </div>
+          <div class="agent-graph">
+            <div class="node" data-node="planner"><span class="symbol">P</span><div><strong>Planner</strong><small>Assign the checks</small></div><span class="node-state">Ready</span></div>
+            <div class="fork" aria-hidden="true"></div>
+            <div class="branches">
+              <div class="node" data-node="cost"><span class="symbol">C</span><div><strong>Cost analyst</strong><small>Verify quote totals</small></div><span class="node-state">Ready</span></div>
+              <div class="node" data-node="delivery"><span class="symbol">D</span><div><strong>Delivery analyst</strong><small>Check lead times</small></div><span class="node-state">Ready</span></div>
+            </div>
+            <div class="fork join" aria-hidden="true"></div>
+            <div class="node" data-node="reviewer"><span class="symbol">R</span><div><strong>Reviewer</strong><small>Audit and recommend</small></div><span class="node-state">Ready</span></div>
+          </div>
+        </section>
+        <section class="panel trace" aria-labelledby="trace-title">
+          <div class="section-head"><div><h2 id="trace-title">Execution trace</h2><p>Source, status, and time since the run started.</p></div><span id="event-count" class="tag">0 events</span></div>
+          <p class="empty" id="trace-empty">Run a scenario to see the agents’ activity.</p>
+          <ol id="events" role="log" aria-label="Workflow events"></ol>
+        </section>
+        <section id="report" class="panel report" aria-labelledby="report-title" hidden>
+          <div class="section-head"><div><h2 id="report-title">Purchase decision</h2><p id="summary"></p></div><span id="verdict" class="tag"></span></div>
+          <ul id="reasons" class="concerns" hidden></ul>
+          <div class="table-wrap">
+            <table><thead><tr><th scope="col">Supplier</th><th scope="col">Quote total</th><th scope="col">Lead time</th><th scope="col">Assessment</th></tr></thead><tbody id="quotes"></tbody></table>
+          </div>
+          <h3>Agent review</h3>
+          <div id="assessments" class="assessments"></div>
+          <details><summary>Work plan and analyst notes</summary><div id="upstream" class="assessments"></div></details>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

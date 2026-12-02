@@ -1,0 +1,12 @@
+{
+  "item": "Recycled mailers",
+  "currency": "USD",
+  "quantity": 1000,
+  "budget": "2400",
+  "max_lead_days": 15,
+  "quotes": [
+    {"quote_id": "Q-101", "supplier": "Northline Packaging", "unit_price": "2.05", "freight": "140", "lead_days": 12},
+    {"quote_id": "Q-102", "supplier": "Acorn Industrial", "unit_price": "1.80", "freight": "180", "lead_days": 21},
+    {"quote_id": "Q-103", "supplier": "Meridian Supply", "unit_price": "2.18", "freight": "90", "lead_days": 9}
+  ]
+}

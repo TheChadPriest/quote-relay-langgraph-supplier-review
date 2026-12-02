@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quote-relay"
+version = "1.0.0"
+description = "Auditable LangGraph workflow for supplier quote review and recovery"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.165.0",
+  "langchain-core==1.8.5",
+  "langchain-openai==1.8.5",
+  "langgraph==1.2.25",
+  "openai==3.62.2",
+  "pydantic==2.14.4",
+  "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[project.scripts]
+quote-relay = "quote_relay.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["quote_relay*"]
+
+[tool.setuptools.package-data]
+quote_relay = ["fixtures/*.json", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
